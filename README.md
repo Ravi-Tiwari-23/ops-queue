@@ -27,4 +27,10 @@ npm run build
 npm start
 ```
 
+## Design Notes
 
+Agents and requests use separate SQLite tables. Skills are stored as JSON, and requests reference agent IDs.
+
+Requests are sorted by priority, time and ID, then assigned by skill and remaining capacity. Agent ID breaks ties, and existing assignments stay unchanged.
+
+I assumed local use and that assigned work keeps using capacity. With more time, I would add a completed status to free capacity.
