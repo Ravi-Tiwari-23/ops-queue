@@ -6,7 +6,7 @@ Next.js App Router, React, TypeScript, plain CSS and SQLite using sql.js
 
 ## Setup
 
-Use Node.js 22.13 or newer and npm
+Use Node.js 22.23.0 (pinned in `.nvmrc`) and npm
 
 ```sh
 npm install
@@ -15,7 +15,9 @@ npm run dev
 
 Open http://localhost:3000
 
-The first API call creates `data/ops.sqlite` from the seed data and later runs keep existing data
+The first API call creates `data/ops.sqlite` from `data/seed.json` unless `OPS_DB_PATH` selects another file. New databases start with nine unassigned requests and full capacity. Existing data is never reseeded
+
+The local `.env.local` selects `data/demo.sqlite`. Remove its `OPS_DB_PATH` override to use the preserved `data/ops.sqlite`. Environment and database files are ignored by Git
 
 ## Checks
 
@@ -26,6 +28,8 @@ npm run lint
 npm run build
 npm start
 ```
+
+Tests use isolated temporary databases
 
 ## API
 
@@ -47,13 +51,11 @@ Unassigned requests are sorted by priority, creation time and ID, then assigned 
 
 Existing assignments stay unchanged and count towards capacity, while transactions and a file lock protect saved data
 
-Assumptions: this is a local app without login or editing, and assignments keep consuming capacity
+Assumptions and limitations: local use only, no login or editing, and assignments keep consuming capacity
 
 With more time: add a completed status to release capacity
 
-Seed note: the supplied file has 18 effort points, although the brief says 17
-
-Incomplete functionality: none
+The supplied seed has 3 agents, 9 requests, 12 capacity points and 18 effort points
 
 Development time: To be updated after final verification
 

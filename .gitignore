@@ -1,0 +1,16 @@
+node_modules/
+.next/
+coverage/
+out/
+dist/
+build/
+*.tsbuildinfo
+*.sqlite*
+*.db
+*.db-*
+*.db3*
+*.log
+.env*
+!.env.example
+artifacts/
+.npm-cache/
